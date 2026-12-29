@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Souhail El Bettachi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Souhail El Bettachi builds search engines, multi-agent systems and data pipelines. Open to a six-month PFE internship in Data and AI from January 2027.">
+<meta name="theme-color" content="#2216b4">
+<meta property="og:title" content="Souhail El Bettachi, Data and AI">
+<meta property="og:description" content="Search engines, multi-agent systems and data pipelines. Open to a PFE internship from January 2027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23ffd92e'%3E%3Cpath d='M-8-8H8V8H-8z'/%3E%3Cpath d='M-8-8H8V8H-8z' transform='rotate(45)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<canvas id="swarm" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#home">Souhail El Bettachi</a>
+  <nav id="links" aria-label="Sections">
+    <a href="#journey" data-t="nav.journey">Journey</a><a href="#projects" data-t="nav.projects">Projects</a><a href="#skills" data-t="nav.skills">Skills</a><a href="#faq" data-t="nav.faq">Questions</a><a href="#contact" data-t="nav.contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button id="theme" class="round" type="button" data-label="theme" aria-label="Switch between blue and white"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button></div>
+    <button id="menu" class="round" type="button" aria-expanded="false" aria-controls="links" data-label="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="home" class="hero" data-shape="star" data-say="hero">
+    <div class="col">
+      <h1>Souhail<br>El&nbsp;Bettachi</h1>
+      <p class="lead" data-t="lead">I build search engines, multi-agent systems and data pipelines. I am in the second year of a Master’s in Big Data and AI at Ibn Tofail University, Kénitra.</p>
+      <p class="status" data-t="status">Open to a six-month PFE internship from January 2027</p>
+      <div class="row"><a class="btn main" href="#projects" data-t="see">See the projects</a><a class="btn" href="#contact" data-t="write">Write to me</a><span id="cvs" class="row"></span></div>
+    </div>
+  </section>
+
+  <section id="journey" data-shape="path" data-say="journey">
+    <div class="col">
+      <h2 data-t="journeyT">Studies and work</h2>
+      <p class="intro" data-t="journeyP"></p>
+      <div class="seg" id="filter" role="group"></div>
+      <ol id="road"></ol>
+    </div>
+  </section>
+
+  <section id="projects" data-shape="field" data-say="projects">
+    <div class="phead" data-shape="field"><h2 data-t="projectsT">Projects</h2><p class="intro" data-t="projectsP"></p></div>
+    <div id="works"></div>
+    <div class="more" data-shape="eeg"><div class="col"><h3 data-t="moreT">More on GitHub</h3><ul id="more"></ul></div></div>
+  </section>
+
+  <section id="skills" data-shape="field" data-say="skills">
+    <h2 data-t="skillsT">Skills, and where I used them</h2>
+    <p class="intro" data-t="skillsP"></p>
+    <div class="bench"><div id="skillset"></div><aside id="proof" aria-live="polite"></aside></div>
+  </section>
+
+  <section id="faq" data-shape="ask" data-say="faq">
+    <div class="col"><h2 data-t="faqT">Questions recruiters ask</h2><div id="qa"></div></div>
+  </section>
+
+  <section id="contact" data-shape="name" data-say="contact">
+    <div class="col">
+      <h2 data-t="contactT">Write to me</h2>
+      <p class="intro" data-t="contactP"></p>
+      <ul class="ways" id="ways"></ul>
+      <form id="form" novalidate>
+        <label for="f-name" data-t="name">Your name</label><input id="f-name" autocomplete="name">
+        <label for="f-msg" data-t="msg">Message</label><textarea id="f-msg" rows="5"></textarea>
+        <div class="row"><button class="btn main" data-t="send">Open in my mail app</button><button class="btn" type="button" id="copymsg" data-t="copyMsg">Copy the message</button></div>
+        <p id="formnote" role="status"></p>
+      </form>
+    </div>
+    <p class="starnote" data-t="star"></p>
+  </section>
+</main>
+
+<footer>
+  <div><strong>Souhail El Bettachi</strong><p data-t="foot"></p></div>
+  <div class="fl"><a href="https://github.com/souhail-elbettachi">GitHub</a><a href="https://www.linkedin.com/in/el-bettachi-souhail-0a3550253/">LinkedIn</a><a href="mailto:selbettachi446@gmail.com">selbettachi446@gmail.com</a><a href="#home" data-t="top">Back to top</a></div>
+</footer>
+
+<div id="guide"><p id="bubble" aria-hidden="true"></p><button id="najm" type="button" data-label="chat.open" aria-label="Ask Najm" aria-expanded="false"><canvas id="star" width="168" height="168"></canvas></button></div>
+
+<section id="chat" role="dialog" aria-labelledby="chat-t" hidden>
+  <header><div><h2 id="chat-t">Najm</h2><p data-t="chat.sub"></p></div><button class="round" id="chat-x" type="button" data-label="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+  <div id="log" aria-live="polite"></div>
+  <form id="ask"><input id="q" autocomplete="off" aria-label="Question"><button class="btn main" data-t="chat.send">Ask</button></form>
+</section>
+
+<dialog id="sheet"></dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
