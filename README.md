@@ -1,5 +1,7 @@
 # Souhail El Bettachi, portfolio
 
+Live: https://souhail-elbettachi.vercel.app
+
 A static site: no build step, no server, no API key.
 
 - `index.html`, `css/site.css`: page and styles

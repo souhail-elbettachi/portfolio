@@ -31,10 +31,10 @@ export function createGuide(canvas, still) {
   let mx = 0, my = 0, spin = 0, hop = 0, talk = 0, blink = 2, t = 0, last = 0, raf = 0;
   addEventListener('pointermove', e => { const b = canvas.getBoundingClientRect(); mx = Math.max(-1, Math.min(1, (e.clientX - b.left - b.width / 2) / 500)); my = Math.max(-1, Math.min(1, (e.clientY - b.top - b.height / 2) / 400)); }, { passive: true });
   function frame(now = 0) {
-    const dt = Math.min(0.04, (now - last) / 1000 || 0.016); last = now; t += dt;
+    const dt = Math.min(0.25, (now - last) / 1000 || 0.016); last = now; t += dt;
     spin *= Math.pow(0.02, dt); hop = Math.max(0, hop - dt * 1.6); talk = Math.max(0, talk - dt); blink -= dt; if (blink < -0.13) blink = 2 + Math.random() * 3.5;
-    const j = Math.sin(hop * Math.PI);
-    me.rotation.y += (mx * 0.75 + spin - me.rotation.y) * 0.14; me.rotation.x += (my * 0.45 - me.rotation.x) * 0.14;
+    const j = Math.sin(hop * Math.PI), ease = 1 - Math.pow(0.0001, dt);
+    me.rotation.y += (mx * 0.75 + spin - me.rotation.y) * ease; me.rotation.x += (my * 0.45 - me.rotation.x) * ease;
     me.rotation.z = Math.sin(t * 1.1) * 0.05; me.position.y = 0.08 + Math.sin(t * 1.9) * 0.045 + j * 0.32;
     const q = 1 + Math.sin(t * 1.9) * 0.012 + j * 0.08; body.scale.set(2 - q, q, 1);
     face.position.x = mx * 0.09; face.position.y = -my * 0.08;

@@ -176,12 +176,12 @@ export function createSwarm(canvas, still) {
   const mouse = { x: 9, y: 9, tx: 9, ty: 9, on: false };
   addEventListener('pointermove', e => { mouse.on = e.pointerType !== 'touch'; mouse.tx = e.clientX / W * 2 - 1; mouse.ty = 1 - e.clientY / H * 2; }, { passive: true });
   const dummy = new T.Object3D(), o = { x: 0, y: 0, z: 0, s: 1, c: 0 }, m3 = new T.Vector3();
-  let t = 0, last = 0, raf = 0;
+  let t = 0, last = 0, raf = 0, slow = 0;
   function frame(now = 0) {
-    const dt = still ? 1 : Math.min(0.066, (now - last) / 1000 || 0.016); last = now; if (!still) { t += dt; since += dt; }
+    const gap = Math.min(0.5, (now - last) / 1000 || 0.016), steps = still ? 1 : Math.ceil(gap / 0.034), dt = still ? 1 : gap / steps; last = now; if (!still) { t += gap; since += gap; slow = gap > 0.03 ? slow + 1 : 0; if (slow === 40 && gl.getPixelRatio() > 1) { gl.setPixelRatio(1); gl.setSize(W, H, false); } }
     if (!shape) return;
     mouse.x += (mouse.tx - mouse.x) * 0.12; mouse.y += (mouse.ty - mouse.y) * 0.12;
-    const e = still ? 1 : 1 - Math.pow(0.03, dt);
+    const e = still ? 1 : 1 - Math.pow(0.03, gap);
     grp.position.x += (layout.x - grp.position.x) * e; grp.position.y += (layout.y - grp.position.y) * e;
     grp.scale.setScalar(grp.scale.x + (layout.s - grp.scale.x) * e);
     const mx = mouse.on ? Math.max(-1, Math.min(1, mouse.x)) : 0, my = mouse.on ? Math.max(-1, Math.min(1, mouse.y)) : 0;
@@ -197,6 +197,7 @@ export function createSwarm(canvas, still) {
       if (still) { pos[a] = o.x; pos[a + 1] = o.y; pos[a + 2] = o.z; sc[i] = o.s; col[i].copy(pal[o.c]); }
       else {
         if (o.snap && since > 2.5) { pos[a] = o.x; pos[a + 1] = o.y; pos[a + 2] = o.z; vel[a] = vel[a + 1] = vel[a + 2] = 0; }
+        for (let q = 0; q < steps; q++) {
         const go = since > kick[i], k = go ? 34 : 3, f = Math.pow(go ? 0.0009 : 0.05, dt);
         let fx = 0, fy = 0, fz = 0;
         if (push) { const qx = pos[a] - m3.x, qy = pos[a + 1] - m3.y, q = qx * qx + qy * qy; if (q < 0.75) { const w = (0.75 - q) * 46, l = Math.sqrt(q) || 0.01; fx = qx / l * w; fy = qy / l * w; fz = w * 0.9; } }
@@ -204,7 +205,8 @@ export function createSwarm(canvas, still) {
         const dx = o.x - pos[a], dy = o.y - pos[a + 1], dz = o.z - pos[a + 2], far = Math.min(1, Math.hypot(dx, dy) * 0.35);
         vel[a] = (vel[a] + (dx * k - dy * far * 14 + fx) * dt) * f; vel[a + 1] = (vel[a + 1] + (dy * k + dx * far * 14 + fy) * dt) * f; vel[a + 2] = (vel[a + 2] + (dz * k + fz) * dt) * f;
         pos[a] += vel[a] * dt; pos[a + 1] += vel[a + 1] * dt; pos[a + 2] += vel[a + 2] * dt;
-        sc[i] += (o.s - sc[i]) * Math.min(1, dt * 5); col[i].lerp(pal[o.c], Math.min(1, dt * 4));
+        }
+        sc[i] += (o.s - sc[i]) * Math.min(1, gap * 5); col[i].lerp(pal[o.c], Math.min(1, gap * 4));
         rot[a] = vel[a + 1] * 0.45; rot[a + 1] = -vel[a] * 0.45; rot[a + 2] = vel[a] * 0.12;
       }
       dummy.position.set(pos[a], pos[a + 1], pos[a + 2]); dummy.rotation.set(rot[a], rot[a + 1], rot[a + 2]); dummy.scale.setScalar(Math.max(0.0001, sc[i]));
