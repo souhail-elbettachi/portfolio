@@ -17,9 +17,14 @@ A static site: no build step, no server, no API key.
 
 Then open http://localhost:8000 (opening index.html directly does not work, because the scripts are modules).
 
-## Add your CV
+## Change things
 
-Create a `cv` folder, put the PDFs in it, and write their paths in `LINKS.cv` at the top of `js/content.js`. The buttons appear by themselves.
+- CVs: replace the PDFs in `cv/` and keep the names, or edit `LINKS.cv` in `js/content.js`
+- Photo: replace `img/souhail.webp` (square)
+- Najm's ready answers: `ANSWERS` in `js/content.js`
+- Contact form: delivered by formsubmit.co, address in `LINKS.form`
+
+The demo videos in `video/` are recordings of the real apps. The fruit photo in the NutriVision demo is CC0 (Wikimedia Commons, Fruit-3882_640.jpg).
 
 ## Deployment
 

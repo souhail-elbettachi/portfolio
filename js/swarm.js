@@ -121,7 +121,7 @@ function eeg(n) {
 }
 function field(n) {
   const pts = [];
-  for (let i = 0; i < n; i++) pts.push({ ...P((R() - 0.5) * 24, (R() - 0.5) * 14, -7 - R() * 7, [2, 4, 4, 4, 4][i % 5], 0.35 + R() * 0.5), q: R() * TAU });
+  for (let i = 0; i < n; i++) pts.push({ ...P((R() - 0.5) * 24, (R() - 0.5) * 14, -7 - R() * 7, 4, 0.3 + R() * 0.5), q: R() * TAU });
   return { pts, tick: (p, t, o) => { o.y += Math.sin(t * 0.3 + p.q) * 0.3; }, wide: 1, sway: 0.05 };
 }
 function glyph(n, text, font, width, colors) {
@@ -165,7 +165,7 @@ export function createSwarm(canvas, still) {
   function place() {
     hw = Math.tan(17.5 * Math.PI / 180) * 12 * W / H;
     if (shape?.wide) layout = { x: 0, y: 0, s: 1 };
-    else if (W < 900) layout = { x: 0, y: 1.75, s: Math.min(0.62, hw * 0.92 / 2.9) };
+    else if (matchMedia('(max-width:640px),(max-width:899px) and (max-aspect-ratio:6/5)').matches) layout = { x: 0, y: 2.05, s: Math.min(0.46, hw * 0.86 / 2.9) };
     else layout = { x: hw * (name === 'star' ? 0.54 : 0.52), y: name === 'star' ? 0 : -0.1, s: Math.min(name === 'star' ? 1.12 : 1, hw * 0.5 / (name === 'star' ? 2.95 : 3.3)) };
   }
   function shift() { if (shape?.dx) layout.x += shape.dx * layout.s; }

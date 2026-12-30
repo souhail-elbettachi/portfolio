@@ -4,10 +4,18 @@
 <meta charset="utf-8">
 <title>Souhail El Bettachi</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Souhail El Bettachi builds search engines, multi-agent systems and data pipelines. Open to a six-month PFE internship in Data and AI from January 2027.">
+<meta name="description" content="Souhail El Bettachi builds search engines, multi-agent systems and data pipelines. Available now for a six-month PFE internship in Data and AI.">
+<link rel="canonical" href="https://souhail-elbettachi.vercel.app/">
 <meta name="theme-color" content="#2216b4">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://souhail-elbettachi.vercel.app/">
+<meta property="og:image" content="https://souhail-elbettachi.vercel.app/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Souhail El Bettachi beside an eight-point star made of blue, green and yellow tiles">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Souhail El Bettachi, Data and AI">
-<meta property="og:description" content="Search engines, multi-agent systems and data pipelines. Open to a PFE internship from January 2027.">
+<meta property="og:description" content="Search engines, multi-agent systems and data pipelines. Available now for a six-month PFE internship.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23ffd92e'%3E%3Cpath d='M-8-8H8V8H-8z'/%3E%3Cpath d='M-8-8H8V8H-8z' transform='rotate(45)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -32,22 +40,24 @@
     <div class="col">
       <h1>Souhail<br>El&nbsp;Bettachi</h1>
       <p class="lead" data-t="lead">I build search engines, multi-agent systems and data pipelines. I am in the second year of a Master’s in Big Data and AI at Ibn Tofail University, Kénitra.</p>
-      <p class="status" data-t="status">Open to a six-month PFE internship from January 2027</p>
-      <div class="row"><a class="btn main" href="#projects" data-t="see">See the projects</a><a class="btn" href="#contact" data-t="write">Write to me</a><span id="cvs" class="row"></span></div>
+      <p class="status" data-t="status">Available now for a six-month end-of-studies internship (PFE)</p>
+      <div class="row"><a class="btn main" href="#projects" data-t="see">See the projects</a><span id="cvs" class="row"></span></div>
     </div>
   </section>
 
   <section id="journey" data-shape="path" data-say="journey">
     <div class="col">
+      <div class="who"><img id="photo" src="img/souhail.webp" width="360" height="360" alt="Souhail El Bettachi"><div><h2 data-t="aboutT">Who I am</h2><div id="about"></div></div></div>
       <h2 data-t="journeyT">Studies and work</h2>
       <p class="intro" data-t="journeyP"></p>
       <div class="seg" id="filter" role="group"></div>
       <ol id="road"></ol>
+      <div id="certs"></div>
     </div>
   </section>
 
   <section id="projects" data-shape="field" data-say="projects">
-    <div class="phead" data-shape="field"><h2 data-t="projectsT">Projects</h2><p class="intro" data-t="projectsP"></p></div>
+    <div class="phead" data-shape="field"><h2 data-t="projectsT">Projects</h2><p class="intro" data-t="projectsP"></p><ol id="pick"></ol></div>
     <div id="works"></div>
     <div class="more" data-shape="eeg"><div class="col"><h3 data-t="moreT">More on GitHub</h3><ul id="more"></ul></div></div>
   </section>
@@ -67,10 +77,13 @@
       <h2 data-t="contactT">Write to me</h2>
       <p class="intro" data-t="contactP"></p>
       <ul class="ways" id="ways"></ul>
+      <div id="cvs2" class="row"></div>
       <form id="form" novalidate>
         <label for="f-name" data-t="name">Your name</label><input id="f-name" autocomplete="name">
+        <label for="f-mail" data-t="mail">Your email</label><input id="f-mail" type="email" autocomplete="email">
         <label for="f-msg" data-t="msg">Message</label><textarea id="f-msg" rows="5"></textarea>
-        <div class="row"><button class="btn main" data-t="send">Open in my mail app</button><button class="btn" type="button" id="copymsg" data-t="copyMsg">Copy the message</button></div>
+        <input id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row"><button class="btn main" data-t="send">Send the message</button><button class="btn" type="button" id="copymsg" data-t="copyMsg" hidden>Copy the message</button></div>
         <p id="formnote" role="status"></p>
       </form>
     </div>
@@ -80,13 +93,13 @@
 
 <footer>
   <div><strong>Souhail El Bettachi</strong><p data-t="foot"></p></div>
-  <div class="fl"><a href="https://github.com/souhail-elbettachi">GitHub</a><a href="https://www.linkedin.com/in/el-bettachi-souhail-0a3550253/">LinkedIn</a><a href="mailto:selbettachi446@gmail.com">selbettachi446@gmail.com</a><a href="#home" data-t="top">Back to top</a></div>
+  <div class="fl"><a href="tel:+212701413076">+212 701 413 076</a><a href="https://github.com/souhail-elbettachi">GitHub</a><a href="https://www.linkedin.com/in/el-bettachi-souhail-0a3550253/">LinkedIn</a><a href="mailto:selbettachi446@gmail.com">selbettachi446@gmail.com</a><a href="#home" data-t="top">Back to top</a></div>
 </footer>
 
 <div id="guide"><p id="bubble" aria-hidden="true"></p><button id="najm" type="button" data-label="chat.open" aria-label="Ask Najm" aria-expanded="false"><canvas id="star" width="168" height="168"></canvas></button></div>
 
 <section id="chat" role="dialog" aria-labelledby="chat-t" hidden>
-  <header><div><h2 id="chat-t">Najm</h2><p data-t="chat.sub"></p></div><button class="round" id="chat-x" type="button" data-label="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+  <div class="top"><div><h2 id="chat-t">Najm</h2><p data-t="chat.sub"></p></div><button class="round" id="chat-x" type="button" data-label="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div id="log" aria-live="polite"></div>
   <form id="ask"><input id="q" autocomplete="off" aria-label="Question"><button class="btn main" data-t="chat.send">Ask</button></form>
 </section>
