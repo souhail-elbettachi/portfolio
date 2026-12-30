@@ -4,7 +4,8 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mem = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-let lang = mem.get('lang') || (navigator.language?.startsWith('fr') ? 'fr' : 'en');
+const local = /^(localhost|127\.)/.test(location.hostname), frPage = /^\/fr\//.test(location.pathname);
+let lang = frPage ? 'fr' : mem.get('lang') || (navigator.language?.startsWith('fr') ? 'fr' : 'en');
 if (!UI[lang]) lang = 'en';
 const L = v => typeof v === 'string' ? v : v[lang];
 const T = k => k.split('.').reduce((o, p) => o[p], UI[lang]);
@@ -51,7 +52,7 @@ function proof() {
 function openSheet(id) {
   const p = all(id), d = $('#sheet');
   d.innerHTML = `<div class="sh"><h2 id="sheet-t">${L(p.name)}</h2><button class="round" type="button" data-close aria-label="${T('close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-  <div class="sb"><div><h3>${T('steps')}</h3><ol class="flow">${L(p.steps).map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>${p.lim ? `<p class="lim"><b>${T('limits')}</b>${L(p.lim)}</p>` : ''}<a class="btn main" href="${p.repo}">${T('code')}</a></div><div class="media">${p.video ? `<video src="video/${p.video}.mp4" poster="video/${p.video}.webp" controls muted playsinline ${still ? '' : 'autoplay'}></video><p>${T('demoNote')}</p>` : `<img src="${p.img}" alt="${T('shot')} ${esc(L(p.name))}">`}</div></div>`;
+  <div class="sb"><div><h3>${T('steps')}</h3><ol class="flow">${L(p.steps).map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>${p.lim ? `<p class="lim"><b>${T('limits')}</b>${L(p.lim)}</p>` : ''}<a class="btn main" href="${p.repo}">${T('code')}</a></div><div class="media">${p.video ? `<video src="/video/${p.video}.mp4" poster="/video/${p.video}.webp" controls muted playsinline ${still ? '' : 'autoplay'}></video><p>${T('demoNote')}</p>` : `<img src="/${p.img}" alt="${T('shot')} ${esc(L(p.name))}">`}</div></div>`;
   d.setAttribute('aria-labelledby', 'sheet-t'); d.showModal(); d.scrollTop = 0;
 }
 
@@ -129,7 +130,7 @@ const copy = async (text, btn) => { try { await navigator.clipboard.writeText(te
 const letter = () => [$('#f-msg').value.trim(), [$('#f-name').value.trim(), $('#f-mail').value.trim()].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
-  if (b.dataset.lang) { lang = b.dataset.lang; mem.set('lang', lang); where = ''; draw(); }
+  if (b.dataset.lang) { lang = b.dataset.lang; mem.set('lang', lang); where = ''; draw(); if (!local) history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash); }
   else if (b.dataset.f) { filter = b.dataset.f; road(); $(`[data-f=${filter}]`).focus(); }
   else if (b.dataset.skill) { skill = b.dataset.skill; proof(); if (innerWidth < 1000) $('#proof').scrollIntoView({ block: 'center' }); }
   else if (b.dataset.open) openSheet(b.dataset.open);

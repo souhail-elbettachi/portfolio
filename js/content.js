@@ -9,8 +9,8 @@ export const LINKS = {
   // Free key from web3forms.com. With a key the form sends directly; without one it opens the visitor's mail app.
   formKey: 'f01b30a5-c7dd-4170-8871-905853efa1f7',
   cv: {
-    en: [['cv/souhail-el-bettachi-backend-en.pdf', 'CV in English'], ['cv/souhail-el-bettachi-data-ai.pdf', 'Data and AI CV (French)']],
-    fr: [['cv/souhail-el-bettachi-data-ai.pdf', 'CV Data et IA'], ['cv/souhail-el-bettachi-genie-logiciel.pdf', 'CV Génie logiciel']]
+    en: [['/cv/souhail-el-bettachi-backend-en.pdf', 'CV in English'], ['/cv/souhail-el-bettachi-data-ai.pdf', 'Data and AI CV (French)']],
+    fr: [['/cv/souhail-el-bettachi-data-ai.pdf', 'CV Data et IA'], ['/cv/souhail-el-bettachi-genie-logiciel.pdf', 'CV Génie logiciel']]
   }
 };
 const gh = r => `https://github.com/souhail-elbettachi/${r}`;

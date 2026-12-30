@@ -2,7 +2,7 @@
 
 Live: https://souhail-elbettachi.vercel.app
 
-A static site: no build step, no server, no API key.
+No framework, no API key. `build.mjs` runs by itself on Vercel and writes the text into the pages `/` and `/fr/` for search engines.
 
 - `index.html`, `css/site.css`: page and styles
 - `js/content.js`: every text, in English and French. Start here to change something
@@ -28,4 +28,4 @@ The demo videos in `video/` are recordings of the real apps. The fruit photo in 
 
 ## Deployment
 
-Vercel deploys every push to `main`. Framework preset: Other, no build command.
+Vercel builds and deploys every push to `main` (settings in `vercel.json`).
