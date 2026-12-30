@@ -26,7 +26,7 @@ function draw() {
   road();
   $('#works').innerHTML = PROJECTS.map(p => `<article class="work" id="p-${p.id}" data-shape="${p.id}"><div class="col">
     <h3>${L(p.name)}</h3><p class="one">${L(p.one)}</p>
-    <p class="num"><b>${typeof p.num[0] === 'string' ? (lang === 'fr' ? p.num[0].replace('.', ',').replace('%', ' %') : p.num[0]) : L(p.num[0])}</b><span>${L(p.num[1])}</span></p>
+    <p class="num"><b>${typeof p.num[0] === 'string' ? (lang === 'fr' ? p.num[0].replace(/(\d),(\d{3})/, '$1 $2').replace('.', ',').replace('%', ' %') : p.num[0]) : L(p.num[0])}</b><span>${L(p.num[1])}</span></p>
     <p class="mine"><b>${T('mine')}</b>${L(p.mine)}</p><p class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</p>
     <div class="row"><button class="btn main" type="button" data-open="${p.id}">${T(p.video ? 'demo' : 'open')}</button><a class="btn" href="${p.repo}">${T('code')}</a></div></div></article>`).join('');
   $('#more').innerHTML = MORE.map(p => `<li id="p-${p.id}"><a href="${p.repo}"><b>${L(p.name)}</b><span>${L(p.d)}<small>${p.tags.join(', ')}</small></span></a></li>`).join('');

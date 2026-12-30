@@ -136,7 +136,7 @@ function glyph(n, text, font, width, colors) {
 }
 
 const MAKE = {
-  star: rosette, path, docusearch: docs, recrutement: council, kafka: streams, air: stations, hdfs: racks, nutrivision: plate, eeg, field,
+  star: rosette, portfolio: rosette, path, docusearch: docs, recrutement: council, kafka: streams, air: stations, hdfs: racks, nutrivision: plate, eeg, field,
   ask: n => glyph(n, '?', '800 560px Anybody', 3.4, [1, 0, 0, 2]),
   name: n => glyph(n, 'سهيل', '700 380px "Reem Kufi"', 5.2, [0, 0, 1, 2])
 };
