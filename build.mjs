@@ -8,6 +8,8 @@ const out = 'dist', src = readFileSync('index.html', 'utf8'), SITE = LINKS.site;
 rmSync(out, { recursive: true, force: true }); mkdirSync(out + '/fr', { recursive: true });
 for (const d of ['css', 'cv', 'fonts', 'img', 'js', 'vendor', 'video']) cpSync(d, `${out}/${d}`, { recursive: true });
 
+cpSync('google4ebd413978a8a70f.html', `${out}/google4ebd413978a8a70f.html`); // proves to Google Search Console that the site is yours: keep it
+
 const META = {
   en: { path: '/', locale: 'en_US', title: 'Souhail El Bettachi | Data and AI, Kénitra', d: 'Souhail El Bettachi, Master’s student in Big Data and AI at Ibn Tofail University, Kénitra. Projects, video demos, CV and contact. Available now for a six-month internship.' },
   fr: { path: '/fr/', locale: 'fr_FR', title: 'Souhail El Bettachi | Data et IA, Kénitra', d: 'Souhail El Bettachi, étudiant en Master Big Data et IA à l’Université Ibn Tofail, Kénitra. Projets, démos vidéo, CV et contact. Disponible pour un stage PFE de six mois.' }
