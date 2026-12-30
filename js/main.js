@@ -126,7 +126,7 @@ function chat(open) {
 
 // ---------- events
 const copy = async (text, btn) => { try { await navigator.clipboard.writeText(text); const was = btn.textContent; btn.textContent = T('copied'); setTimeout(() => { btn.textContent = was; }, 1600); } catch { $('#formnote').textContent = text; } };
-const letter = () => $('#f-msg').value.trim() + ($('#f-name').value.trim() ? `\n\n${$('#f-name').value.trim()}` : '');
+const letter = () => [$('#f-msg').value.trim(), [$('#f-name').value.trim(), $('#f-mail').value.trim()].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
   if (b.dataset.lang) { lang = b.dataset.lang; mem.set('lang', lang); where = ''; draw(); }
@@ -146,17 +146,25 @@ $('#ask').onsubmit = e => { e.preventDefault(); ask($('#q').value); $('#q').valu
 $('#form').onsubmit = async e => {
   e.preventDefault(); const f = e.currentTarget, note = $('#formnote'), btn = f.querySelector('.main'), mail = $('#f-mail');
   const stop = (k, el) => { note.textContent = T(k); el.focus(); };
-  if (!mail.value.trim() || !mail.checkValidity()) return stop('needMail', mail);
+  if (LINKS.formKey ? (!mail.value.trim() || !mail.checkValidity()) : !mail.checkValidity()) return stop('needMail', mail);
   if (!$('#f-msg').value.trim()) return stop('needMsg', $('#f-msg'));
+  if (!LINKS.formKey) {
+    note.textContent = `${T('opened')} ${LINKS.email}.`; $('#copymsg').hidden = false;
+    location.href = `mailto:${LINKS.email}?subject=${encodeURIComponent('Portfolio')}&body=${encodeURIComponent(letter())}`; return;
+  }
   btn.disabled = true; btn.textContent = T('sending'); note.textContent = '';
   let ok = false;
   try {
-    const r = await fetch(LINKS.form, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: $('#f-name').value.trim() || '-', email: mail.value.trim(), message: $('#f-msg').value.trim(), _subject: 'Portfolio: ' + ($('#f-name').value.trim() || mail.value.trim()), _honey: $('#f-hp').value }) });
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: LINKS.formKey, name: $('#f-name').value.trim() || '-', email: mail.value.trim(), message: $('#f-msg').value.trim(), subject: 'Portfolio: ' + ($('#f-name').value.trim() || mail.value.trim()), botcheck: $('#f-hp').value }) });
     const j = await r.json(); ok = r.ok && String(j.success) === 'true';
   } catch {}
   btn.disabled = false; btn.textContent = T('send'); $('#copymsg').hidden = ok;
   note.textContent = ok ? `${T('sent')} ${mail.value.trim()}.` : `${T('fail')} ${LINKS.email}.`;
   if (ok) f.reset();
+};
+$('#wa').onclick = () => {
+  if (!$('#f-msg').value.trim()) { $('#formnote').textContent = T('needMsg'); $('#f-msg').focus(); return; }
+  const a = document.createElement('a'); a.href = `https://wa.me/${LINKS.phone.replace(/\D/g, '')}?text=${encodeURIComponent(letter())}`; a.target = '_blank'; a.rel = 'noopener'; a.click();
 };
 $('#copymsg').onclick = e => { if (!$('#f-msg').value.trim()) { $('#formnote').textContent = T('needMsg'); return; } copy(letter(), e.currentTarget); };
 function theme(white) { root.classList.toggle('white', white); $('meta[name=theme-color]').content = white ? '#f4f3fb' : '#2216b4'; swarm?.theme(white ? 'white' : 'blue'); mem.set('theme', white ? 'white' : 'blue'); }

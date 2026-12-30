@@ -6,8 +6,8 @@ export const LINKS = {
   site: 'https://souhail-elbettachi.vercel.app',
   github: 'https://github.com/souhail-elbettachi',
   linkedin: 'https://www.linkedin.com/in/el-bettachi-souhail-0a3550253/',
-  // the contact form is delivered by formsubmit.co
-  form: 'https://formsubmit.co/ajax/selbettachi446@gmail.com',
+  // Free key from web3forms.com. With a key the form sends directly; without one it opens the visitor's mail app.
+  formKey: '',
   cv: {
     en: [['cv/souhail-el-bettachi-backend-en.pdf', 'CV in English'], ['cv/souhail-el-bettachi-data-ai.pdf', 'Data and AI CV (French)']],
     fr: [['cv/souhail-el-bettachi-data-ai.pdf', 'CV Data et IA'], ['cv/souhail-el-bettachi-genie-logiciel.pdf', 'CV Génie logiciel']]
@@ -35,7 +35,7 @@ export const UI = {
     faqT: 'Questions recruiters ask',
     contactT: 'Write to me', contactP: 'An internship, a project, or a question about something you saw here.',
     star: 'سهيل, Suhail, is the Arabic name of Canopus, the second-brightest star in the night sky and an old guide for desert travellers.',
-    copy: 'Copy', copied: 'Copied', name: 'Your name', mail: 'Your email', msg: 'Message', send: 'Send the message', sending: 'Sending…', wa: 'Phone and WhatsApp',
+    copy: 'Copy', copied: 'Copied', name: 'Your name', mail: 'Your email', msg: 'Message', send: 'Send by email', sendWa: 'Send on WhatsApp', opened: 'Your mail app should open with the message ready. If it does not, copy the message and write to', sending: 'Sending…', wa: 'Phone and WhatsApp',
     sent: 'Message sent. Souhail will reply to', fail: 'The message could not be sent. Your text is still here. Copy it and write to', copyMsg: 'Copy the message', needMsg: 'Write a message first.', needMail: 'Enter a valid email so Souhail can reply.',
     foot: 'Designed and built around one idea: small tiles that work together.', top: 'Back to top',
     langs: 'Arabic (native), French (fluent), English (B2)', langT: 'Spoken languages',
@@ -62,7 +62,7 @@ export const UI = {
     faqT: 'Les questions des recruteurs',
     contactT: 'Écrivez-moi', contactP: 'Un stage, un projet, ou une question sur ce que vous avez vu ici.',
     star: 'سهيل, Souhaïl, est le nom arabe de Canopus, la deuxième étoile la plus brillante du ciel et un ancien repère des voyageurs du désert.',
-    copy: 'Copier', copied: 'Copié', name: 'Votre nom', mail: 'Votre email', msg: 'Message', send: 'Envoyer le message', sending: 'Envoi…', wa: 'Téléphone et WhatsApp',
+    copy: 'Copier', copied: 'Copié', name: 'Votre nom', mail: 'Votre email', msg: 'Message', send: 'Envoyer par email', sendWa: 'Envoyer sur WhatsApp', opened: 'Votre messagerie devrait s’ouvrir avec le message prêt. Sinon, copiez le message et écrivez à', sending: 'Envoi…', wa: 'Téléphone et WhatsApp',
     sent: 'Message envoyé. Souhail répondra à', fail: 'Le message n’a pas pu être envoyé. Votre texte est toujours là. Copiez-le et écrivez à', copyMsg: 'Copier le message', needMsg: 'Écrivez d’abord un message.', needMail: 'Entrez un email valide pour que Souhail puisse répondre.',
     foot: 'Conçu autour d’une idée : de petits carreaux qui travaillent ensemble.', top: 'Haut de page',
     langs: 'Arabe (langue maternelle), français (courant), anglais (B2)', langT: 'Langues parlées',

@@ -22,7 +22,7 @@ Then open http://localhost:8000 (opening index.html directly does not work, beca
 - CVs: replace the PDFs in `cv/` and keep the names, or edit `LINKS.cv` in `js/content.js`
 - Photo: replace `img/souhail.webp` (square)
 - Najm's ready answers: `ANSWERS` in `js/content.js`
-- Contact form: delivered by formsubmit.co, address in `LINKS.form`
+- Contact form: put a free web3forms.com key in `LINKS.formKey` to send directly; without it, the form opens the mail app
 
 The demo videos in `video/` are recordings of the real apps. The fruit photo in the NutriVision demo is CC0 (Wikimedia Commons, Fruit-3882_640.jpg).
 
